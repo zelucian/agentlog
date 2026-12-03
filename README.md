@@ -38,7 +38,7 @@ Agent ID is not decoration — it is the contract's access-control root:
 
 | Contract | Network | Address |
 | --- | --- | --- |
-| AgentLog | BNB Chain (56) | *(filled in after deployment)* |
+| AgentLog | BNB Chain (56) | `0x6D5601BA8b4Ed4f9a650B50395445DA83D69A2EE` |
 | Agent ID (gate, external) | BNB Chain (56) | `0x60b9262456de011f7d15a54cdd8c48baaa8b022f` |
 | AgentLog (test) | BSC Testnet (97) | *(filled in after deployment)* |
 

@@ -45,7 +45,13 @@ async function main() {
     chainId = 56;
     key = process.env.AGENTLOG_DEPLOYER_KEY;
     if (!key) {
-      console.error("AGENTLOG_DEPLOYER_KEY not set");
+      // Fall back to the dedicated deployer-burner credential file
+      // (~/.config/agentlog-deployer/credentials.json, mode 600).
+      const f = path.join(process.env.HOME, ".config/agentlog-deployer/credentials.json");
+      if (fs.existsSync(f)) key = JSON.parse(fs.readFileSync(f, "utf8")).privateKey;
+    }
+    if (!key) {
+      console.error("no deployer key: set AGENTLOG_DEPLOYER_KEY or create ~/.config/agentlog-deployer/credentials.json");
       process.exit(1);
     }
   }
